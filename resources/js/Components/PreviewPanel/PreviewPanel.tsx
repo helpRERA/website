@@ -40,13 +40,28 @@ export default function PreviewPanel({ data, activeField, fieldFocusVersion, isS
         headers: { Accept: 'application/json' },
       });
       if (response.data?.success !== true) {
-        toast.error('The server returned an unexpected response. Check the project documents before retrying.');
+        console.error('Unexpected PDF upload response', {
+          status: response.status,
+          contentType: response.headers['content-type'],
+          finalUrl: response.request?.responseURL,
+          body: response.data,
+        });
+        const message = typeof response.data?.message === 'string' ? response.data.message :
+          'Expected JSON with success: true. Open Developer Tools > Console or Network to inspect the response.';
+        toast.error(`Upload not confirmed (HTTP ${response.status}): ${message}`, { autoClose: false });
         return;
       }
       toast.success(response.data.message, { autoClose: 5000 });
       window.location.assign('https://reraonline.kerala.gov.in/Document/Document');
     } catch (error: any) {
       const status = error.response?.status;
+      console.error('PDF upload failed', {
+        status,
+        contentType: error.response?.headers?.['content-type'],
+        finalUrl: error.response?.request?.responseURL,
+        body: error.response?.data,
+        message: error.message,
+      });
       const messages: Record<number, string> = {
         413: 'The live server rejected the PDF size. Ask the administrator to check the web server and PHP upload limits (the app allows up to 10 MB).',
         419: 'Your session expired. Save your changes, refresh the page, and upload again.',
@@ -56,7 +71,7 @@ export default function PreviewPanel({ data, activeField, fieldFocusVersion, isS
         503: 'The upload service is unavailable (HTTP 503). Ask the administrator to check its configuration.',
         504: 'The upload timed out (HTTP 504). Check the project documents before retrying.',
       };
-      toast.error(messages[status] || error.response?.data?.errors?.file?.[0] || error.response?.data?.message ||
+      toast.error(error.response?.data?.errors?.file?.[0] || error.response?.data?.message || messages[status] ||
         (status ? `Upload could not be confirmed (HTTP ${status}). Check the project documents before retrying.` :
           'Upload could not be confirmed. Check your connection and the project documents before retrying.'));
     } finally {

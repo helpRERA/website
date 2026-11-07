@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class SaleAgreementUploadController extends Controller
@@ -44,11 +45,25 @@ class SaleAgreementUploadController extends Controller
                     'Quoter' => null,
                     'QuoterYear' => null,
                 ]);
+            Log::info('Sale agreement API response', [
+                'status' => $response->status(),
+                'body' => $response->body(),
+            ]);
         } catch (ConnectionException $exception) {
+            Log::error('Sale agreement upload connection failed', [
+                'project_id' => (int) $ids['ProjectID'],
+                'error' => $exception->getMessage(),
+            ]);
             return response()->json(['message' => 'The upload service could not be reached or timed out. Check the project documents before retrying.'], 504);
         }
 
         if (!$response->successful() || $response->json('Success') !== true) {
+            Log::error('Sale agreement upload service rejected the upload', [
+                'project_id' => (int) $ids['ProjectID'],
+                'status' => $response->status(),
+                'content_type' => $response->header('Content-Type'),
+                'body' => substr($response->body(), 0, 16000),
+            ]);
             return response()->json(['message' => 'The upload service did not confirm the PDF was saved. Please check the project documents before retrying.'], 502);
         }
 

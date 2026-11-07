@@ -1106,6 +1106,7 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
                             <option value="Settlement Deed">Settlement Deed</option>
                             <option value="Partition Deed">Partition Deed</option>
                             <option value="Exchange Deed">Exchange Deed</option>
+                            <option value="Sale Certificate">Sale Certificate</option>
                           </select>
                         </div>
 
@@ -1254,6 +1255,8 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
                               <option value="Settlement Deed">Settlement Deed</option>
                               <option value="Partition Deed">Partition Deed</option>
                               <option value="Exchange Deed">Exchange Deed</option>
+                              <option value="Sale Certificate">Sale Certificate</option>
+                              <option value="Others">Others</option>
                             </select>
                           </div>
                         </div>

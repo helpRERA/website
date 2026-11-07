@@ -111,7 +111,7 @@ export function mapAgreementFromServer(agreement: any): Partial<AgreementData> {
       tehsil: j.tehsil ?? '',
       district: j.district ?? '',
       titleDeedDate: j.title_deed_date ?? '',
-      titleDeedRegNo: '',
+      titleDeedRegNo: j.title_deed_regno ?? '',
       deedType: j.deed_type ?? '',
       deedSubRegistrarOffice: j.deed_sub_registrar_office ?? '',
       jdaDate: j.jda_date ?? '',
