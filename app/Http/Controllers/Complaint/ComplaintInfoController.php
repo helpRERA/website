@@ -43,19 +43,27 @@ class ComplaintInfoController extends Controller
 
         $complaint = DB::connection('k_rera')
             ->select("
-    select ROW_NUMBER() over(order by ARC.AlreadyRegisteredComplaintsId desc) AS Row, count(1) OVER() as TotalCount,
+   select ROW_NUMBER() over(order by ARC.AlreadyRegisteredComplaintsId desc) AS Row, count(1) OVER() as TotalCount,
                         ARC.AlreadyRegisteredComplaintsId as AlreadyRegisteredComplaintsId, ARC.Complainant as Complainant,
                         ARC.ComplaintNo as ComplaintNo,ARC.ProjRegNo as ProjRegNo,
                         case when isnull(ARC.ProjectId,'')='' then ISNULL(ARC.ProjectName,'') else p.name end as ProjectName, ARC.Respondent as
                         Respondent, ISNULL(ARC.OrderTypeId,0) as OrderTypeId, ARC.OrderIsValue as OrderIsValue,isnull(ComplaintYear,0)ComplaintYear
                         ,isnull(ARC.DocName,'') DocumentName,c.ComplaintType,c.ComplaintTypeId,ot.OrderTypeValue
-                        ,isnull(isDisposed,0) Disposed,DateofFiling,isnull(Bench,0)BanchValueId,ReliefSought,Orderspassed,RemarksStatus,EpDetails
+                        ,isnull(isDisposed,0) Disposed,
+                        (
+                            select MIN(UH.PaymentDate)
+                            from tbl_UserHearingDetails UH
+                            where UH.RoleID = 3
+                            and UH.ComplaintNo = ARC.ComplaintNo
+                            and UH.ComplaintYear = ARC.ComplaintYear
+                        ) as DateofFiling,
+                        isnull(Bench,0)BanchValueId,ReliefSought,Orderspassed,RemarksStatus,EpDetails
                         ,AvailableReliefSought,AvailableReliefSoughtId,isnull(projectId,'0')projectId,isnull(AlreadyRegisteredProject,'No')AlreadyRegisteredProject
                         ,(
                             select STRING_AGG(RS.Relief_Sought, ', ')
                             from tbl_complaint_relief_sought CR
                             left join tbl_ReliefSought RS on CR.rlf_id = RS.ID
-                            where CR.complaint_id = ARC.AlreadyRegisteredComplaintsId
+                            where CR.complaint_id = ARC.ComplaintID
                             and CR.rlf_status = 1
                         ) as ReliefSoughtList
         from AlreadyRegisteredComplaints ARC with(nolock)
@@ -66,6 +74,8 @@ class ComplaintInfoController extends Controller
         order by ARC.AlreadyRegisteredComplaintsId desc
     ", [$request->input('complaint_id')]);
 
+
+   
         return response()->json($complaint);
     }
 }

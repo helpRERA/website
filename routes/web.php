@@ -41,6 +41,8 @@ use App\Http\Controllers\UIBuilder\UIBuilderController;
 use App\Http\Controllers\UIBuilder\ViewBuilderPageController;
 use App\Http\Controllers\BrowseProjectsController;
 use App\Http\Controllers\FeeCalculatorController;
+use App\Services\ProjectURLEncryption\ProjectLinkEncryption;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -63,6 +65,22 @@ Route::get('/search-results', [SearchController::class, 'index']);
 Route::get('/browse-projects/{district}', [BrowseProjectsController::class, 'byDistrict']);
 
 Route::get('/explore-projects', [ExploreProjectController::class, 'index']);
+Route::get('/check-project-encryption', function (Request $request, ProjectLinkEncryption $encryption) {
+    abort_unless(app()->environment('local'), 404);
+
+    $data = $request->validate(['value' => ['required', 'string']]);
+    $value = $data['value'];
+    if (base64_decode($value, true) === false) {
+        return response()->json(['error' => 'The value must be valid base64.'], 422);
+    }
+
+    $decrypted = $encryption->decryptLink(urlencode($value));
+
+    return response()->json([
+        'decrypted_after_prefix' => substr($decrypted, 8),
+        'note' => 'The first eight bytes cannot be recovered reliably because the encryption IV is not stored. This result does not verify integrity.',
+    ], 200, [], JSON_INVALID_UTF8_SUBSTITUTE);
+});
 Route::get('/projects/{id}', [ExploreProjectController::class, 'details']);
 Route::get('/announcements', [AnnouncementListingController::class, 'index']);
 Route::get('/latest-announcements', [AnnouncementListingController::class, 'latestAnnouncements']);
@@ -147,6 +165,7 @@ Route::resource('manage-video', ManageVideoController::class);
 
 //admin pages
 Route::get('dashboard', [DashboardController::class, 'dashboard']);
+Route::get('expired-agents', [DashboardController::class, 'expiredAgents'])->name('expired-agents');
 
 //ui editor
 Route::resource('page-builder', UIBuilderController::class);

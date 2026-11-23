@@ -76,6 +76,7 @@ class ExploreProjectController extends Controller
 
         $project = $fetchProject->getData((int) $projectId);
 
+       
 // dd($projectLinkEncryption->getEncryptedLink(
 //                 $project->ID,
 //                 $project->RoleID,

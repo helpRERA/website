@@ -27,6 +27,31 @@ class SaleAgreementUploadController extends Controller
         }
 
         $file = $request->file('file');
+
+        $payload = [
+                'ID' => 0,
+                'ProjectID' => (int) $ids['ProjectID'],
+                'DocID' => 25,
+                'DocumentName' => 'Proforma of Agreement for Sale (As per Annexure A)',
+                'FileName' => $file->getClientOriginalName(),
+                'FileContent' => base64_encode($file->get()),
+                'FileType' => 'application/pdf',
+                'FileSize' => round($file->getSize() / 1024, 2),
+                'CreatedBy' => (int) $ids['UserID'],
+                'Description' => 'Uploaded from third party',
+                'Quoter' => null,
+                'QuoterYear' => null,
+            ];
+
+
+            Log::info('Sale agreement API request', [
+                'url' => config('services.sale_agreement.url'),
+                'params' => array_merge(
+                    \Illuminate\Support\Arr::except($payload, ['FileContent']),
+                    ['FileContent' => '[omitted, base64 length: ' . strlen($payload['FileContent']) . ']']
+                ),
+            ]);
+
         try {
             $response = Http::acceptJson()->withHeaders(['X-Api-Key' => $key])
                 ->connectTimeout(10)->timeout(60)

@@ -75,7 +75,8 @@ const Navbar = () => {
   }
 
   const url = usePage().url
-  const isHome = url === '/' || url.startsWith('/?lang=') || url.startsWith('/explore-projects') || url.startsWith('/complaint-list') || url.startsWith('/data-dashboard')
+  const pathname = url.split(/[?#]/, 1)[0]
+  const isHome = pathname === '/' || pathname.startsWith('/explore-projects') || pathname.startsWith('/complaint-list') || pathname.startsWith('/data-dashboard')
 
   return (
     <>

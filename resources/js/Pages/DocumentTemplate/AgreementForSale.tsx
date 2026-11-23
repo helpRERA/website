@@ -1,10 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import axios from 'axios';
 import FormPanel from '../../Components/FormPanel/FormPanel';
 import PreviewPanel from '../../Components/PreviewPanel/PreviewPanel';
 import { useAgreementData } from '../../hooks/useAgreementData';
 import '../../index.css';
-import { Edit, FileText } from 'lucide-react';
+import { Edit, FileText, ExternalLink, AlertTriangle, X } from 'lucide-react';
 import { ToastContainer, toast } from 'react-toastify';
 import { mapAgreementFromServer } from '../../utils/mapAgreementFromServer';
 import { getAgreementFieldStep } from '../../utils/agreementFieldNavigation';
@@ -71,6 +71,7 @@ function MainApp({ projectId, userId, agreement }: {
 
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
+  const projectDialogRef = useRef<HTMLDialogElement>(null);
 
   // Reset saved state whenever user edits any field
   const handleUpdateField = (field: keyof typeof data, value: any) => {
@@ -113,6 +114,39 @@ function MainApp({ projectId, userId, agreement }: {
   return (
     <div className={`app-container view-${activeView}`}>
       <ToastContainer position="top-center" autoClose={false} closeOnClick={false} />
+      <dialog
+        ref={projectDialogRef}
+        className="project-return-dialog"
+        aria-labelledby="project-return-title"
+        aria-describedby="project-return-description"
+        onClick={event => {
+          if (event.target === event.currentTarget) projectDialogRef.current?.close();
+        }}
+      >
+        <div className="project-return-content">
+          <button type="button" className="project-return-close" aria-label="Close dialog" onClick={() => projectDialogRef.current?.close()}>
+            <X size={20} />
+          </button>
+          <div className="project-return-icon"><AlertTriangle size={26} /></div>
+          <h2 id="project-return-title">Open project documents?</h2>
+          <p id="project-return-description">
+            The project documents page will open in a new tab. This agreement will stay open with your entries.
+            Any unsaved changes will be lost if you close or refresh this agreement tab. Save your agreement before closing it.
+          </p>
+          <div className="project-return-actions">
+            <button type="button" className="project-return-cancel" autoFocus onClick={() => projectDialogRef.current?.close()}>Stay here</button>
+            <a
+              className="project-return-open"
+              href="https://reraonline.kerala.gov.in/Document/Document"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => projectDialogRef.current?.close()}
+            >
+              Open documents <ExternalLink size={16} />
+            </a>
+          </div>
+        </div>
+      </dialog>
       {/* Mobile View Toggle Bar */}
       <div className="view-toggle-bar">
         <button
@@ -131,6 +165,7 @@ function MainApp({ projectId, userId, agreement }: {
 
 
       <FormPanel
+        onBackToProject={() => projectDialogRef.current?.showModal()}
         activeStep={activeStep}
         setActiveStep={setActiveStep}
         data={data}
@@ -168,3 +203,4 @@ export default function App({ projectId, userId, agreement }: {
     </ErrorBoundary>
   );
 }
+ 

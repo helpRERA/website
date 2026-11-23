@@ -92,6 +92,7 @@ function DateFieldDDMMYYYY({
 // ---- End added component ----
 
 interface FormPanelProps {
+  onBackToProject: () => void;
   activeStep: number;
   setActiveStep: (step: number) => void;
   data: AgreementData;
@@ -106,7 +107,7 @@ interface FormPanelProps {
   focusRequest?: { field: string } | null;
 }
 
-export default function FormPanel({ activeStep, setActiveStep, data, updateField, updateNestedField, resetData, resetFields, setActiveField, onSave, isSaving, isSaved, focusRequest }: FormPanelProps) {
+export default function FormPanel({ activeStep, setActiveStep, data, updateField, updateNestedField, resetData, resetFields, setActiveField, onSave, isSaving, isSaved, focusRequest, onBackToProject }: FormPanelProps) {
   //console.log('FormPanel received data.landSurveyNos:', data.landSurveyNos); 
   const steps = [
     // { id: 0, label: 'Execution' },
@@ -597,6 +598,15 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
   return (
     <div className="form-panel">
       <div className="form-header">
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={onBackToProject}
+          disabled={isSaving}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}
+        >
+          <ChevronLeft size={16} /> Back to project
+        </button>
         <div className="logo-container">
           <img src={logoUrl} alt="K-RERA Logo" style={{ width: '345px', height: 'auto', objectFit: 'contain' }} />
         </div>

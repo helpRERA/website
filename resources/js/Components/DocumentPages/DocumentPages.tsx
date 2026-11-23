@@ -5,16 +5,18 @@ import { toRomanLower } from '../../utils/toRoman';
 
 // Helper component for underlined / highlighted placeholders
 interface SpanValProps {
-  val: string | undefined;
+  val: string | number | null | undefined;
   fallback?: string;
   fieldKey?: string;
   editField?: string;
 }
 
 const SpanVal: React.FC<SpanValProps> = ({ val, fallback = '', fieldKey, editField }) => {
-  const displayVal = val && val.trim() !== '' ? val : fallback;
-  const isTrulyEmpty = !displayVal || displayVal.trim() === '';
-  const isEmpty = (!val || val.trim() === '') && !fallback.includes('______');
+
+  const text = String(val ?? '');
+  const displayVal = text.trim() !== '' ? text : fallback;
+  const isTrulyEmpty = displayVal.trim() === '';
+  const isEmpty = text.trim() === '' && !fallback.includes('______');
   return (
     <span
       className={`placeholder-field ${isEmpty ? 'empty' : ''} ${isTrulyEmpty ? 'truly-empty' : ''}`}

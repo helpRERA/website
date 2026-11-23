@@ -22,6 +22,7 @@ class SecurityHeaders
         if (method_exists($response, 'header')) {
             // The Blade app shell contains inline bootstrap/analytics scripts.
             $scriptSources = "'self' 'unsafe-inline' https://www.googletagmanager.com";
+            $styleSources = "'self' 'unsafe-inline' https://fonts.googleapis.com";
             $connectSources = "'self' https://www.google-analytics.com https://www.google.com";
             $fontSources = "'self' data: https://fonts.gstatic.com";
 
@@ -39,6 +40,7 @@ class SecurityHeaders
                         . '://' . $vite['host'] . (isset($vite['port']) ? ':' . $vite['port'] : '');
 
                     $scriptSources .= ' ' . $viteOrigin;
+                    $styleSources .= ' ' . $viteOrigin;
                     $connectSources .= ' ' . $viteOrigin . ' ' . $viteWsOrigin;
                     $fontSources .= ' ' . $viteOrigin;
                 }
@@ -47,7 +49,7 @@ class SecurityHeaders
             $response->headers->set(
                 'Content-Security-Policy',
                 "default-src 'self'; script-src {$scriptSources}; "
-                    . "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+                    . "style-src {$styleSources}; "
                     . "img-src 'self' data: https://i.ibb.co https://tuk-cdn.s3.amazonaws.com https://img.youtube.com; "
                     . "font-src {$fontSources}; connect-src {$connectSources}; "
                     . "frame-src https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com; "

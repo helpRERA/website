@@ -73,12 +73,9 @@ class FetchProjectDetailData
 
        // dd($query->toSql(), $query->getBindings());
 
-        $project->setAttribute('LatestExtensionDate', $this->projectMaster->getConnection()
-            ->table('tbl_ExtensionProject')
-            ->where('ProjectID', $projectId)
-            ->orderByDesc('CreatedOn')
-            ->orderByDesc('ID')
-            ->value('ProjectEndDate'));
+        // Preserve the extension date before mapping the original completion date.
+        $project->setAttribute('LatestExtensionDate', $project->ProposedDateOfCompletion);
+        $project->setAttribute('ProposedDateOfCompletion', $project->Actualproposedcomplitiondate);
 
        // dd(DB::connection('k_rera')->getQueryLog());
 

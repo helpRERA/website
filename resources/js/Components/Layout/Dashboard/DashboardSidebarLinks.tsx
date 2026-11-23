@@ -80,6 +80,14 @@ const DashboardSidebarLinks = () => {
         </div>
         <div className='flex w-full items-center justify-between'>
           <Link
+            className='flex w-full cursor-pointer items-center p-2 text-white hover:bg-gray-700'
+            href='/expired-agents'
+          >
+            <span className='ml-2 text-sm'>Expired Agents</span>
+          </Link>
+        </div>
+        <div className='flex w-full items-center justify-between'>
+          <Link
             as='a'
             className='flex w-full cursor-pointer items-center p-2 text-white hover:bg-gray-700'
             href='/manage-documents'

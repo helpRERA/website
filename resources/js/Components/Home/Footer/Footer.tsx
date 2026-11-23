@@ -131,7 +131,8 @@ const Footer = () => {
                        <path d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' />
                     </svg>
                   </div>
-                  <a href="mailto:info.rerakerala@gmail.com" className="whitespace-nowrap hover:text-[#085484] transition-colors">info.rerakerala@gmail.com</a>
+                  <a href="mailto:info.rera@kerala.gov.in" className="whitespace-nowrap hover:text-[#085484] transition-colors">info.rera@kerala.gov.in</a> / 
+                  <a href="mailto:rerakerala.authority@gmail.com" className="whitespace-nowrap hover:text-[#085484] transition-colors">rerakerala.authority@gmail.com</a>
                 </li>
               </ul>
             </div>

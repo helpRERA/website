@@ -6,9 +6,9 @@ export function mapAgreementFromServer(agreement: any): Partial<AgreementData> {
   return {
     propertyCategory: agreement.property_category ?? '',
     executionPlace: agreement.execution_place ?? '',
-    dateDay: agreement.date_day ?? '',
-    dateMonth: agreement.date_month ?? '',
-    dateYear: agreement.date_year ?? '',
+    dateDay: String(agreement.date_day ?? ''),
+    dateMonth: String(agreement.date_month ?? ''),
+    dateYear: String(agreement.date_year ?? ''),
     promoterType: agreement.promoter_type ?? 'company',
     allotteeType: agreement.allottee_type ?? 'individual',
     landSurveyNos: agreement.land_survey_nos ?? '',

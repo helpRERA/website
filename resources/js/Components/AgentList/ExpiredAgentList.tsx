@@ -11,7 +11,7 @@ interface ExpiredAgentsProps {
 const ExpiredAgentsList = ({ expiredAgents }: ExpiredAgentsProps) => {
   return (
     <>
-      <Table heads={['Agent Name', 'Expired On']}>
+      <Table heads={['Agent Name', 'Expired On', 'Certificate No', 'Certificate']}>
         <tbody>
           {expiredAgents.data.map((agent) => (
             <tr
@@ -20,6 +20,12 @@ const ExpiredAgentsList = ({ expiredAgents }: ExpiredAgentsProps) => {
             >
               <td className='standard-td'>{agent.AgentName}</td>
               <td className='standard-td'>{agent.ExpiredOn}</td>
+              <td className='standard-td'>{agent.CertificateNo ?? '-'}</td>
+              <td className='standard-td'>
+                <a className='link' href={`/agent-certification/${agent.UserID}`} target='_blank' rel='noreferrer'>
+                  Certificate
+                </a>
+              </td>
             </tr>
           ))}
         </tbody>

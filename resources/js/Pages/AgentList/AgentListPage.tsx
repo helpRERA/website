@@ -23,6 +23,8 @@ interface Properties {
 }
 
 export interface ExpiredAgent {
+  UserID: string
+  CertificateNo: string | null
   AgentName: string
   CreatedOn: string
   ExpiredOn: string
