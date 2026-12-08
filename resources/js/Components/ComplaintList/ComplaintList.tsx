@@ -77,6 +77,7 @@ const ComplaintList = ({
   }
 
   const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null)
+  const [selectedAppeal, setSelectedAppeal] = useState<Complaint | null>(null)
 
   return (
     <div className='w-full'>
@@ -176,6 +177,7 @@ const ComplaintList = ({
                   complaint={complaint}
                   key={complaint.ComplaintNo}
                   setComplaint={setSelectedComplaint}
+                  onViewAppeal={setSelectedAppeal}
                 />
               )
             })}
@@ -196,6 +198,28 @@ const ComplaintList = ({
                   complaintId={selectedComplaint.ID}
                   reliefSought={reliefSought}
                 />
+              </Modal>
+            </div>
+          </div>,
+          document.body
+        )}
+        {selectedAppeal != null && typeof document !== 'undefined' && createPortal(
+          <div className='fixed inset-0 z-[100000] pointer-events-none'>
+            <div className='pointer-events-auto'>
+              <Modal
+                setShowModal={() => setSelectedAppeal(null)}
+                title={`Appeal Details: ${selectedAppeal.ComplaintNo}`}
+              >
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 p-6'>
+                  <div className='text-sm font-medium text-gray-600'>REFA No</div>
+                  <div className='text-sm font-semibold text-gray-900'>{selectedAppeal.AppealRefaNo || 'Not Available'}</div>
+                  <div className='text-sm font-medium text-gray-600'>K-RERA</div>
+                  <div className='text-sm font-semibold text-gray-900'>{selectedAppeal.AppealKrerA || selectedAppeal.ComplaintNo}</div>
+                  <div className='text-sm font-medium text-gray-600'>Name of Appellant</div>
+                  <div className='text-sm font-semibold text-gray-900'>{selectedAppeal.AppealAppellantName || 'Not Available'}</div>
+                  <div className='text-sm font-medium text-gray-600'>Respondent</div>
+                  <div className='text-sm font-semibold text-gray-900'>{selectedAppeal.AppealRespondent || 'Not Available'}</div>
+                </div>
               </Modal>
             </div>
           </div>,

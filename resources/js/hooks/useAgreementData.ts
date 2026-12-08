@@ -468,6 +468,9 @@ export function useAgreementData(initialOverride?: Partial<AgreementData>) {
   const mergedInitial: AgreementData = {
     ...initialData,
     ...initialOverride,
+    landOwnerEntries: initialOverride?.landOwnerEntries?.length
+      ? initialOverride.landOwnerEntries
+      : initialData.landOwnerEntries,
     promoterCompany: { ...initialData.promoterCompany, ...(initialOverride?.promoterCompany ?? {}) },
     promoterIndividual: { ...initialData.promoterIndividual, ...(initialOverride?.promoterIndividual ?? {}) },
     promoterPartnership: { ...initialData.promoterPartnership, ...(initialOverride?.promoterPartnership ?? {}) },

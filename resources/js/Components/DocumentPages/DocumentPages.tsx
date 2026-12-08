@@ -56,7 +56,7 @@ export default function DocumentPages({ data }: DocumentPagesProps) {
     promoterType, promoterCompany, promoterPartnership, promoterIndividual,
     allotteeType, allotteeCompany, allotteePartnership, allotteeIndividual, allotteeHuf,
     jointAllottees,
-    landOwnerEntries, landOwnershipType, landJDA,
+    landOwnerEntries, landJDA,
     projectType, projectBuildingType, projectComprising, projectName, projectOtherComponents, plotOtherComponents,
     commencementAuthority, commencementNo, commencementDate, layoutAuthority, reraRegNo, reraRegDate,
     unitNo, unitFloor, unitTower, unitCarpetArea, garageDetails, plotNo, plotArea,
@@ -76,6 +76,9 @@ export default function DocumentPages({ data }: DocumentPagesProps) {
 
   const resolvedProjectType = projectType === 'other' ? data.projectTypeOther : projectType;
   const resolvedBuildingType = projectBuildingType === 'other' ? data.projectBuildingTypeOther : projectBuildingType;
+  const visibleOwnerEntries = landJDA.length > 0
+    ? landOwnerEntries.filter(entry => Object.entries(entry).some(([key, value]) => key !== 'id' && Boolean(value)))
+    : landOwnerEntries;
 
   return (
     <div className="paper-container" id="preview-content">
@@ -188,18 +191,13 @@ export default function DocumentPages({ data }: DocumentPagesProps) {
           </p>
 
           <p className="legal-section-title" style={{ marginTop: '1rem' }}>WHEREAS:</p>
-          {landOwnerEntries.map((entry, idx) => (
+          {visibleOwnerEntries.map((entry, idx) => (
             <div className="indent-1" key={entry.id} style={{ marginTop: idx > 0 ? '1rem' : 0 }}>
               {idx === 0 ? 'A.' : `A(${idx + 1}).`} The Promoter is the absolute and lawful owner of (survey Nos.) (Please insert land details as per local laws). <SpanVal editField={`landOwnerEntries.${entry.id}.surveyNos`} val={entry.surveyNos} fieldKey={`landOwnerEntries.${entry.id}.surveyNos`} /> (Resurvey Nos.) <SpanVal editField={`landOwnerEntries.${entry.id}.resurveyNos`} val={entry.resurveyNos} fallback="" fieldKey={`landOwnerEntries.${entry.id}.resurveyNos`} /> totally admeasuring <SpanVal editField={`landOwnerEntries.${entry.id}.admeasuring`} val={entry.admeasuring} fieldKey={`landOwnerEntries.${entry.id}.admeasuring`} /> square meters situated at <SpanVal editField={`landOwnerEntries.${entry.id}.situatedAt`} val={entry.situatedAt} fieldKey={`landOwnerEntries.${entry.id}.situatedAt`} /> in Tehsil <SpanVal editField={`landOwnerEntries.${entry.id}.tehsil`} val={entry.tehsil} fieldKey={`landOwnerEntries.${entry.id}.tehsil`} /> and District <SpanVal editField={`landOwnerEntries.${entry.id}.district`} val={entry.district} fieldKey={`landOwnerEntries.${entry.id}.district`} /> ("Said Land") vide <SpanVal editField={`landOwnerEntries.${entry.id}.deedType`} val={entry.deedType ? entry.deedType.toLowerCase() + '(s)' : ''} fieldKey={`landOwnerEntries.${entry.id}.deedType`} /> dated <SpanVal editField={`landOwnerEntries.${entry.id}.titleDeedDate`} val={formatDateDMY(entry.titleDeedDate)} fieldKey={`landOwnerEntries.${entry.id}.titleDeedDate`} /> registered as documents No. <SpanVal editField={`landOwnerEntries.${entry.id}.titleDeedRegNo`} val={entry.titleDeedRegNo} fieldKey={`landOwnerEntries.${entry.id}.titleDeedRegNo`} /> at the office of the Sub-Registrar<SpanVal editField={`landOwnerEntries.${entry.id}.deedSubRegistrarOffice`} val={entry.deedSubRegistrarOffice ? ` ${entry.deedSubRegistrarOffice}` : ''} fieldKey={`landOwnerEntries.${entry.id}.deedSubRegistrarOffice`} />;
             </div>
           ))}
 
-          {/* {landOwnershipType === 'developer' && landJDA.length > 0 && (
-            <p className="or-separator" style={{ margin: '0.5rem 0' }}>OR</p>
-          )} */}
-
-
-          {landOwnershipType === 'developer' && landJDA.map((jda, idx) => (
+          {landJDA.map((jda, idx) => (
             <div key={jda.id} style={{ padding: '0.5rem', marginBottom: '0.75rem' }}>
               {idx > 0 && (
                 <p style={{ fontSize: '9pt', fontWeight: 'bold', margin: '0 0 0.25rem 2rem' }}>
@@ -207,7 +205,7 @@ export default function DocumentPages({ data }: DocumentPagesProps) {
                 </p>
               )}
               <div className="indent-1" style={{ paddingLeft: '2rem', marginBottom: 0 }}>
-                A. <SpanVal editField={`landJDA.${jda.id}.ownerName`} val={jda.ownerName} fieldKey={`landJDA.${jda.id}.ownerName`} /> ("Owner") is the absolute and lawful owner of (khasra Nos./survey Nos.) <SpanVal editField={`landJDA.${jda.id}.surveyNos`} val={jda.surveyNos} fieldKey={`landJDA.${jda.id}.surveyNos`} /> totally admeasuring <SpanVal editField={`landJDA.${jda.id}.admeasuring`} val={jda.admeasuring} fieldKey={`landJDA.${jda.id}.admeasuring`} /> square meters situated at <SpanVal editField={`landJDA.${jda.id}.situatedAt`} val={jda.situatedAt} fieldKey={`landJDA.${jda.id}.situatedAt`} /> in Tehsil <SpanVal editField={`landJDA.${jda.id}.tehsil`} val={jda.tehsil} fieldKey={`landJDA.${jda.id}.tehsil`} /> and District <SpanVal editField={`landJDA.${jda.id}.district`} val={jda.district} fieldKey={`landJDA.${jda.id}.district`} /> vide <SpanVal editField={`landJDA.${jda.id}.deedType`} val={jda.deedType ? jda.deedType.toLowerCase() + '(s)' : ''} fieldKey={`landJDA.${jda.id}.deedType`} /> dated <SpanVal editField={`landJDA.${jda.id}.titleDeedDate`} val={formatDateDMY(jda.titleDeedDate)} fieldKey={`landJDA.${jda.id}.titleDeedDate`} /> registered as documents No. <SpanVal editField={`landJDA.${jda.id}.titleDeedRegNo`} val={jda.titleDeedRegNo} fieldKey={`landJDA.${jda.id}.titleDeedRegNo`} /> at the office of the Sub-Registrar<SpanVal editField={`landJDA.${jda.id}.deedSubRegistrarOffice`} val={jda.deedSubRegistrarOffice ? `, ${jda.deedSubRegistrarOffice}` : ''} fieldKey={`landJDA.${jda.id}.deedSubRegistrarOffice`} />. The Owner and the Promoter have entered into a (collaboration/development/joint development) agreement dated <SpanVal editField={`landJDA.${jda.id}.jdaDate`} val={formatDateDMY(jda.jdaDate)} fieldKey={`landJDA.${jda.id}.jdaDate`} /> registered as document No. <SpanVal editField={`landJDA.${jda.id}.regNo`} val={jda.regNo} fieldKey={`landJDA.${jda.id}.regNo`} /> at the office of the Sub-Registrar <SpanVal editField={`landJDA.${jda.id}.subRegistrarOffice`} val={jda.subRegistrarOffice} fieldKey={`landJDA.${jda.id}.subRegistrarOffice`} />{jda.additionalDetails ? ` ` : ''}{jda.additionalDetails ? <SpanVal editField={`landJDA.${jda.id}.additionalDetails`} val={jda.additionalDetails} fieldKey={`landJDA.${jda.id}.additionalDetails`} /> : ''};
+                {visibleOwnerEntries.length + idx === 0 ? 'A.' : `A(${visibleOwnerEntries.length + idx + 1}).`} <SpanVal editField={`landJDA.${jda.id}.ownerName`} val={jda.ownerName} fieldKey={`landJDA.${jda.id}.ownerName`} /> ("Owner") is the absolute and lawful owner of (khasra Nos./survey Nos.) <SpanVal editField={`landJDA.${jda.id}.surveyNos`} val={jda.surveyNos} fieldKey={`landJDA.${jda.id}.surveyNos`} /> totally admeasuring <SpanVal editField={`landJDA.${jda.id}.admeasuring`} val={jda.admeasuring} fieldKey={`landJDA.${jda.id}.admeasuring`} /> square meters situated at <SpanVal editField={`landJDA.${jda.id}.situatedAt`} val={jda.situatedAt} fieldKey={`landJDA.${jda.id}.situatedAt`} /> in Tehsil <SpanVal editField={`landJDA.${jda.id}.tehsil`} val={jda.tehsil} fieldKey={`landJDA.${jda.id}.tehsil`} /> and District <SpanVal editField={`landJDA.${jda.id}.district`} val={jda.district} fieldKey={`landJDA.${jda.id}.district`} /> vide <SpanVal editField={`landJDA.${jda.id}.deedType`} val={jda.deedType ? jda.deedType.toLowerCase() + '(s)' : ''} fieldKey={`landJDA.${jda.id}.deedType`} /> dated <SpanVal editField={`landJDA.${jda.id}.titleDeedDate`} val={formatDateDMY(jda.titleDeedDate)} fieldKey={`landJDA.${jda.id}.titleDeedDate`} /> registered as documents No. <SpanVal editField={`landJDA.${jda.id}.titleDeedRegNo`} val={jda.titleDeedRegNo} fieldKey={`landJDA.${jda.id}.titleDeedRegNo`} /> at the office of the Sub-Registrar<SpanVal editField={`landJDA.${jda.id}.deedSubRegistrarOffice`} val={jda.deedSubRegistrarOffice ? `, ${jda.deedSubRegistrarOffice}` : ''} fieldKey={`landJDA.${jda.id}.deedSubRegistrarOffice`} />. The Owner and the Promoter have entered into a (collaboration/development/joint development) agreement dated <SpanVal editField={`landJDA.${jda.id}.jdaDate`} val={formatDateDMY(jda.jdaDate)} fieldKey={`landJDA.${jda.id}.jdaDate`} /> registered as document No. <SpanVal editField={`landJDA.${jda.id}.regNo`} val={jda.regNo} fieldKey={`landJDA.${jda.id}.regNo`} /> at the office of the Sub-Registrar <SpanVal editField={`landJDA.${jda.id}.subRegistrarOffice`} val={jda.subRegistrarOffice} fieldKey={`landJDA.${jda.id}.subRegistrarOffice`} />{jda.additionalDetails ? ` ` : ''}{jda.additionalDetails ? <SpanVal editField={`landJDA.${jda.id}.additionalDetails`} val={jda.additionalDetails} fieldKey={`landJDA.${jda.id}.additionalDetails`} /> : ''};
               </div>
             </div>
           ))}

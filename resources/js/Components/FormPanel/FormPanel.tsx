@@ -965,46 +965,11 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
         {/* STEP 3: PROPERTY & RECITALS */}
         {activeStep === 3 && (
           <div className="form-section">
-            {/* TAB SWITCH */}
-            <div className="form-group">
-              <div className="toggle-group">
-                <button
-                  className={`toggle-btn ${data.landOwnershipType === 'owner' ? 'active' : ''}`}
-                  onClick={() => {
-                    if (data.landOwnershipType !== 'owner') {
-                      updateField('landJDA', []);
-                      updateField('landOwnershipType', 'owner');
-                      if (data.landOwnerEntries.length === 0) {
-                        updateField('landOwnerEntries', [{
-                          id: Date.now(), surveyNos: '', resurveyNos: '', admeasuring: '',
-                          situatedAt: '', tehsil: '', district: '', titleDeedDate: '',
-                          titleDeedRegNo: '', deedType: '', deedSubRegistrarOffice: ''
-                        }]);
-                      }
-                    }
-                  }}
-                >
-                  Promoter is Owner
-                </button>
-                <button
-                  className={`toggle-btn ${data.landOwnershipType === 'developer' ? 'active' : ''}`}
-                  onClick={() => {
-                    if (data.landOwnershipType !== 'developer') {
-                      updateField('landOwnerEntries', []);
-                      updateField('landOwnershipType', 'developer');
-                    }
-                  }}
-                >
-                  JDA (Developer)
-                </button>
-              </div>
-            </div>
-
             {/* TAB PANEL: Promoter is Owner → Land & Project Details fields */}
-            {data.landOwnershipType === 'owner' && (
+            {
               <div className="form-group" style={{ marginTop: '0.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-                  <label style={{ fontWeight: '600' }}>Land & Project Details (Clause A)</label>
+                  <label style={{ fontWeight: '600' }}>Promoter is Owner — Land & Project Details (Clause A)</label>
                   <button className="btn-secondary" onClick={addLandOwnerEntry} style={{ padding: '0.25rem 0.5rem', fontSize: '0.7rem' }}>
                     <Plus size={12} /> Add Land Entry
                   </button>
@@ -1019,11 +984,9 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
                       <div key={entry.id} className="list-item" style={{ flexDirection: 'column', alignItems: 'stretch', padding: '0.5rem', border: '1px solid var(--border-ui)', gap: '0.5rem' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <span style={{ fontSize: '0.75rem', fontWeight: 'bold' }}>Land Entry #{idx + 1}</span>
-                          {data.landOwnerEntries.length > 1 && (
-                            <button className="btn-danger" onClick={() => removeLandOwnerEntry(entry.id)} style={{ padding: '2px 6px' }}>
+                            <button className="btn-danger" aria-label="Remove land entry" onClick={() => removeLandOwnerEntry(entry.id)} style={{ padding: '2px 6px' }}>
                               <Trash2 size={12} />
                             </button>
-                          )}
                         </div>
 
                         <div className="form-group row-2">
@@ -1156,10 +1119,10 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
                   )}
                 </div>
               </div>
-            )}
+            }
 
             {/* TAB PANEL: JDA (Developer) */}
-            {data.landOwnershipType === 'developer' && (
+            {
               <div className="form-group" style={{ marginTop: '0.5rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
                   <label style={{ fontWeight: '600' }}>Joint Development Agreement Details</label>
@@ -1346,7 +1309,7 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
                   )}
                 </div>
               </div>
-            )}
+            }
 
             <h3 className="section-title" style={{ marginTop: '1rem' }}>Project Details (Clause B)</h3>
             <div className="form-group row-2">

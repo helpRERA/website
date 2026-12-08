@@ -50,6 +50,23 @@ class SaleAgreementUploadTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_correction_upload_uses_correction_endpoint_and_id(): void
+    {
+        Http::fake(['*' => Http::response(['Success' => true, 'DocumentID' => 1501])]);
+        $this->upload([], 'ProjectID=268&UserID=30186&AppType=Correction&CorrectionID=42')->assertOk();
+        Http::assertSent(fn ($request) => $request->url() === config('services.sale_agreement.correction_url')
+            && $request->hasHeader('X-Api-Key', 'test-key')
+            && $request['ProjectID'] === 268 && $request['CreatedBy'] === 30186
+            && $request['CorrectionID'] === 42 && $request['DocID'] === 25);
+    }
+
+    public function test_correction_requires_valid_id_and_application_type(): void
+    {
+        $this->upload([], 'ProjectID=268&UserID=30186&AppType=Correction')->assertUnprocessable();
+        $this->upload([], 'ProjectID=268&UserID=30186&AppType=Correction&CorrectionID=0')->assertUnprocessable();
+        $this->upload([], 'ProjectID=268&UserID=30186&AppType=Unknown')->assertUnprocessable();
+        Http::assertNothingSent();
+    }
     public function test_api_failure_is_not_reported_as_success(): void
     {
         Http::fake(['*' => Http::response(['Success' => false])]);

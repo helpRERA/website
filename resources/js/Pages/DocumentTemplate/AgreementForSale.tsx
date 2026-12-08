@@ -41,10 +41,11 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { has
   }
 }
 
-function MainApp({ projectId, userId, agreement }: {
+function MainApp({ projectId, userId, agreement, agreementUrlData }: {
   projectId: string | null;
   userId: string | null;
   agreement: any | null;
+  agreementUrlData: string;
 }): React.ReactElement {
   
   const [activeStep, setActiveStep] = useState<number>(1);
@@ -180,7 +181,7 @@ function MainApp({ projectId, userId, agreement }: {
         isSaved={isSaved}
       />
       <PreviewPanel
-        uploadUrl={`/agreement-for-sale/${encodeURIComponent(btoa(`ProjectID=${projectId}&UserID=${userId}`))}/upload`}
+        uploadUrl={`/agreement-for-sale/${encodeURIComponent(agreementUrlData)}/upload`}
         data={data}
         resetData={resetData}
         activeField={activeField}
@@ -192,14 +193,15 @@ function MainApp({ projectId, userId, agreement }: {
   );
 }
 
-export default function App({ projectId, userId, agreement }: {
+export default function App({ projectId, userId, agreement, agreementUrlData }: {
   projectId: string | null;
   userId: string | null;
   agreement: any | null;
+  agreementUrlData: string;
 }) {
   return (
     <ErrorBoundary>
-      <MainApp projectId={projectId} userId={userId} agreement={agreement} />
+      <MainApp projectId={projectId} userId={userId} agreement={agreement} agreementUrlData={agreementUrlData} />
     </ErrorBoundary>
   );
 }

@@ -18,6 +18,8 @@ class SaleAgreementUploadController extends Controller
         $ids = Validator::make($params, [
             'ProjectID' => 'required|integer|min:1',
             'UserID' => 'required|integer|min:1',
+            'AppType' => 'sometimes|in:New,Correction',
+            'CorrectionID' => 'required_if:AppType,Correction|integer|min:1',
         ])->validate();
         $request->validate(['file' => 'required|file|mimes:pdf|max:10240']);
 
@@ -27,6 +29,8 @@ class SaleAgreementUploadController extends Controller
         }
 
         $file = $request->file('file');
+        $isCorrection = ($ids['AppType'] ?? 'New') === 'Correction';
+        $uploadUrl = config($isCorrection ? 'services.sale_agreement.correction_url' : 'services.sale_agreement.url');
 
         $payload = [
                 'ID' => 0,
@@ -44,8 +48,12 @@ class SaleAgreementUploadController extends Controller
             ];
 
 
+        if ($isCorrection) {
+            $payload['CorrectionID'] = (int) $ids['CorrectionID'];
+        }
+
             Log::info('Sale agreement API request', [
-                'url' => config('services.sale_agreement.url'),
+                'url' => $uploadUrl,
                 'params' => array_merge(
                     \Illuminate\Support\Arr::except($payload, ['FileContent']),
                     ['FileContent' => '[omitted, base64 length: ' . strlen($payload['FileContent']) . ']']
@@ -55,21 +63,7 @@ class SaleAgreementUploadController extends Controller
         try {
             $response = Http::acceptJson()->withHeaders(['X-Api-Key' => $key])
                 ->connectTimeout(10)->timeout(60)
-                ->post(config('services.sale_agreement.url'), [
-                    'ID' => 0,
-                    'ProjectID' => (int) $ids['ProjectID'],
-                    'DocID' => 25,
-                    'DocumentName' => 'Proforma of Agreement for Sale (As per Annexure A)',
-                    'FileName' => $file->getClientOriginalName(),
-                    'FileContent' => base64_encode($file->get()),
-                    'FileType' => 'application/pdf',
-               
-                    'FileSize' => round($file->getSize() / 1024, 2),
-                    'CreatedBy' => (int) $ids['UserID'],
-                    'Description' => 'Uploaded from third party',
-                    'Quoter' => null,
-                    'QuoterYear' => null,
-                ]);
+                ->post($uploadUrl, $payload);
             Log::info('Sale agreement API response', [
                 'status' => $response->status(),
                 'body' => $response->body(),

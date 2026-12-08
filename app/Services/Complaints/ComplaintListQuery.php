@@ -30,6 +30,17 @@ class ComplaintListQuery
   temptable_citizencomplaint.InteriumOrder,
   temptable_citizencomplaint.FinalOrder,
   temptable_citizencomplaint.ProjectId,
+  CASE WHEN EXISTS (
+    SELECT 1
+    FROM tbl_Project project WITH (NOLOCK)
+    WHERE project.ID = TRY_CONVERT(int, temptable_citizencomplaint.ProjectId)
+  ) THEN '1' ELSE '0' END AS HasProject,
+  appeal.RegisteredAppealId AS AppealOrderID,
+  appeal.AppellateRequestNumber AS AppealRefaNo,
+  appeal.AppealKrerA,
+  appeal.AppellantName AS AppealAppellantName,
+  appeal.Respondent AS AppealRespondent,
+  appeal.HasOrderPdf AS AppealOrderAvailable,
   '1' as Division
 from
   (
@@ -192,6 +203,27 @@ from
     FROM
       RegisteredAppeal a
   ) temptable_citizencomplaint
+OUTER APPLY (
+  SELECT TOP 1
+    ra.RegisteredAppealId,
+    ra.AppellateRequestNumber,
+    ra.ComplaintNo + '/' + CONVERT(varchar, ra.ComplaintYear) AS AppealKrerA,
+    ra.AppellantName,
+    ra.Respondent,
+    CASE WHEN ISNULL(ra.DocName, '') <> '' AND ra.DocUpload IS NOT NULL THEN '1' ELSE '0' END AS HasOrderPdf
+  FROM AlreadyRegisteredComplaints complaint
+  INNER JOIN RegisteredAppeal ra
+    ON ra.ComplaintType = complaint.ComplaintTypeId
+    AND ra.ComplaintYear = complaint.ComplaintYear
+    AND ra.COM_NO = complaint.ComplaintNo
+  WHERE complaint.ComplaintYear = temptable_citizencomplaint.ComplaintYear
+    AND (
+      LTRIM(RTRIM(CONVERT(varchar(50), complaint.ComplaintNo))) = LTRIM(RTRIM(CONVERT(varchar(50), temptable_citizencomplaint.CNO)))
+      OR LTRIM(RTRIM(CONVERT(varchar(50), complaint.ComplaintNo))) = LTRIM(RTRIM(CONVERT(varchar(50), temptable_citizencomplaint.ComplaintID)))
+      OR LTRIM(RTRIM(CONVERT(varchar(50), complaint.ComplaintNo))) = LTRIM(RTRIM(LEFT(temptable_citizencomplaint.ComplaintNo, CHARINDEX('/', temptable_citizencomplaint.ComplaintNo + '/') - 1)))
+    )
+  ORDER BY ra.RegisteredAppealId DESC
+) appeal
 where
   CASE WHEN temptable_citizencomplaint.RulingByMaharera = 1 THEN temptable_citizencomplaint.RulingByMaharera WHEN temptable_citizencomplaint.JudgementByOfficer = 1 THEN temptable_citizencomplaint.JudgementByOfficer ELSE 0 END = 1
     ";
@@ -232,7 +264,7 @@ where
             SELECT a.RegisteredAppealId AS id,cast (a.ComplaintNo as varchar(50)) as ComplaintID,a.CreatedBy AS UserID,
             a.ComplaintNo AS CNO,a.ProjectRegistrationNumber as RegistrationNO,
             '0' RulingByMaharera,
-            '0' JudgementByOfficer,
+            '0' JudgementByOfficer, 
             '1' Appellate
             ,A.CreatedDate RulingorJudge_Date,'1' AS DivisionId ,'' as CitizenComplaint_ID,A.CreatedBy as deskuser,
             A.AppellantName as ComplainantName,

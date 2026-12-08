@@ -12,6 +12,7 @@ use App\Models\promoterPartnership;
 use App\Models\PriceBreakdown;
 use App\Models\GarageDetail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 
 class AgreementForSaleController extends Controller
@@ -49,6 +50,13 @@ class AgreementForSaleController extends Controller
 
         parse_str($decoded, $params);
 
+        Validator::make($params, [
+            'ProjectID' => 'required|integer|min:1',
+            'UserID' => 'required|integer|min:1',
+            'AppType' => 'sometimes|in:New,Correction',
+            'CorrectionID' => 'required_if:AppType,Correction|integer|min:1',
+        ])->validate();
+
         $projectId = $this->sanitizeValue($params['ProjectID'] ?? null);
         $userId = $this->sanitizeValue($params['UserID'] ?? null);
 
@@ -79,6 +87,7 @@ class AgreementForSaleController extends Controller
             'title' => 'Agreement for Sale - Document Generator',
             'projectId' => $projectId,
             'userId' => $userId,
+            'agreementUrlData' => $data,
             'agreement' => $agreement,
         ]);
     }

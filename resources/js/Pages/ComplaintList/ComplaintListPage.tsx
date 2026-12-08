@@ -17,6 +17,13 @@ export interface Complaint {
   RespondentName: string
   ProjectName: string | null
   ProjectId: string | null
+  HasProject: string
+  AppealOrderID: string | null
+  AppealRefaNo: string | null
+  AppealKrerA: string | null
+  AppealAppellantName: string | null
+  AppealRespondent: string | null
+  AppealOrderAvailable: string | null
   RulingorJudge_Date: string
   InteriumOrder: string
   FinalOrder: string

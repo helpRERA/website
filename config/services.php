@@ -3,6 +3,7 @@
 return [
     'sale_agreement' => [
         'url' => env('SALE_AGREEMENT_UPLOAD_URL', 'https://reraonline.kerala.gov.in/api/SaleAgreementUpload/push'),
+        'correction_url' => env('CORRECTION_SALE_AGREEMENT_UPLOAD_URL', 'https://reraonline.kerala.gov.in/api/CorrectionSaleAgreementUpload/push'),
         'api_key' => env('SALE_AGREEMENT_UPLOAD_API_KEY'),
     ],
 
