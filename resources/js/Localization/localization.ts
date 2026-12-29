@@ -78,7 +78,7 @@ export const localization: LocalizationData = {
     malayalam: 'സമീപത്തുള്ള സ്കൂളുകളും ആശുപത്രികളും',
   },
   'ABOUT K-RERA': {
-    english: 'About',
+    english: 'About Us',
     malayalam: 'കെ-ററയെ കുറിച്ച്',
   },
   'PUBLIC CORNER': {
@@ -90,17 +90,22 @@ export const localization: LocalizationData = {
     malayalam: 'പരാതികൾ',
   },
   'PROMOTER CORNER': {
-    english: 'Promoter corner',
+    english: 'Projects',
     malayalam: 'പ്രൊമോട്ടർ വിവരങ്ങൾ',
   },
   'AGENT CORNER': {
-    english: 'Agent Corner',
+    english: 'Agents',
     malayalam: 'ഏജന്റ് വിവരങ്ങൾ',
   },
 
   'CONTACT US': {
     english: 'Contact Us',
     malayalam: 'ഞങ്ങളെ സമീപിക്കുക',
+  },
+
+  RESOURCES: {
+    english: 'Resources',
+    malayalam: 'Resources',
   },
 
   STATISTICS: {
@@ -301,7 +306,7 @@ export const localization: LocalizationData = {
     malayalam: 'അപേലേറ്റ് ട്രിബ്യുണൽ',
   },
   'LEGAL CORNER': {
-    english: 'Legal Corner',
+    english: 'Complaints',
     malayalam: 'ലെഗൽ കോർണർ',
   },
   'Project Name / Locality / Promoter / Registration Number': {

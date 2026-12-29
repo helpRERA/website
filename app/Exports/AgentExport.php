@@ -29,8 +29,12 @@ class AgentExport implements FromCollection
 
         $rows->push([
             'Agent Name',
+            'Agent Type',
+            'District',
             'Address',
+            'Communication Address',
             'Land Mark',
+            'Pincode',
             'Individual Email ID',
             'Individual Mobile No',
             'Company Email ID',
@@ -52,8 +56,12 @@ class AgentExport implements FromCollection
         foreach ($records as $record) {
             $rows->push([
                 $record->AgentName,
+                (string) $record->InfoTypeValue === '1' ? 'Individual' : 'Other Than Individual',
+                $record->DistrictName,
                 $record->Address,
+                $record->CommAddress,
                 $record->Landmark,
+                $record->Pincode,
                 str_replace(
                     '@',
                     '[at]',

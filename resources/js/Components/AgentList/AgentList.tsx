@@ -1,5 +1,5 @@
-import { router, usePage } from '@inertiajs/react'
-import { useCallback, useMemo, useState } from 'react'
+import { usePage } from '@inertiajs/react'
+import { useMemo } from 'react'
 import Tabs from '../../ui/Tab/Tabs'
 import { Paginator } from '../../ui/ui_interfaces'
 //import ManualAgentList from './ManualAgentList'
@@ -97,6 +97,9 @@ const AgentList = ({ agents }: Properties) => {
 
   return (
     <div className='flex flex-col gap-5'>
+      <a href={url} className='self-end rounded bg-[#085484] px-4 py-2 text-sm font-medium text-white'>
+        Download Excel
+      </a>
       <Tabs
         items={tabs}
         selectedTab={SECTION}

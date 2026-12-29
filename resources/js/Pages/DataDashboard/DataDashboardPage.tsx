@@ -12,6 +12,7 @@ import DashboardTopSection from '../../Components/DataDashboard/DashboardTopSect
 import ProjectCumulativeArea from '../../Components/DataDashboard/ProjectCumulativeArea'
 import SelectList from '../../ui/form/SelectList'
 import ComplaintDashboard from '../../Components/DataDashboard/ComplaintDashboard'
+import ProjectStatusChart from '../../Components/DataDashboard/ProjectStatusChart'
 
 export interface ApartmentTypeSummary {
   ProjectID: string
@@ -68,7 +69,8 @@ interface ComplaintDashboardData {
 }
 
 interface Props {
-  registeredProjects: Pick<
+  isInternalUser: boolean
+  registeredProjects: (Pick<
     Project,
     | 'ID'
     | 'Name'
@@ -86,7 +88,7 @@ interface Props {
     | 'Area'
     | 'ProjectType'
     | 'ProjectYear'
-  >[]
+  > & { completion_document_count: number })[]
   districts: District[]
   today: string
   promotersCount: number
@@ -108,6 +110,7 @@ export default function DataDashboardPage({
   years,
   projectTypes,
   apartmentTypeSummary,
+  isInternalUser,
   complaintDashboard,
 }: Readonly<Props>) {
 
@@ -124,16 +127,14 @@ export default function DataDashboardPage({
   const [selectedDistrict, setSelectedDistrict] =
     React.useState<District | null>(null)
 
-  const [selectedYear, setSelectedYear] = useState(
-    years.length > 0 ? years[0].year : ''
-  )
+  const [selectedYear, setSelectedYear] = useState('')
 
   const [selectedProjectType, setSelectedProjectType] = useState('')
 
   const [projectName, setProjectName] = useState('')
 
   const [draftFilters, setDraftFilters] = useState({
-    name: '', type: '', district: '', year: years.length > 0 ? years[0].year : '',
+    name: '', type: '', district: '', year: '',
   })
 
   /*
@@ -607,6 +608,16 @@ export default function DataDashboardPage({
 
               <div className='flex flex-col gap-6 lg:col-span-8'>
 
+                {/* Registered project status */}
+
+                <div className='rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
+
+                  <ProjectStatusChart
+                    registeredProjects={filteredProjects}
+                  />
+
+                </div>
+
                 {/* Selected district */}
 
                 <div className='flex flex-col md:flex-row md:items-center justify-between rounded-[20px] md:rounded-l-[12px] border-l-[6px] border-[#085484] bg-[#F9FAFB] p-6 gap-4 md:gap-0'>
@@ -639,7 +650,7 @@ export default function DataDashboardPage({
 
                   <div className='hidden md:block h-10 w-px bg-gray-200'></div>
 
-                  <div className='flex-1 md:px-6'>
+                  {isInternalUser && <div className='flex-1 md:px-6'>
 
                     <p className='text-sm text-gray-500'>
                       Units Registered
@@ -649,7 +660,7 @@ export default function DataDashboardPage({
                       {unitsRegistered.toLocaleString()}
                     </h3>
 
-                  </div>
+                  </div>}
 
                 </div>
 
@@ -678,7 +689,7 @@ export default function DataDashboardPage({
 
                 {/* Units */}
 
-                <div className='rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
+                {isInternalUser && <div className='rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
 
                   <ProjectUnitsChart
                     registeredProjects={filteredProjects}
@@ -687,7 +698,7 @@ export default function DataDashboardPage({
                     today={today}
                   />
 
-                </div>
+                </div>}
 
                 {/* Area */}
 
@@ -732,6 +743,7 @@ export default function DataDashboardPage({
           <ComplaintDashboard
             complaintsCount={complaintsCount}
             complaintDashboard={complaintDashboard}
+            isInternalUser={isInternalUser}
           />
         )}
 

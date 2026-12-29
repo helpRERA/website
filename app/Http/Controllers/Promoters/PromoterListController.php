@@ -49,6 +49,8 @@ class PromoterListController extends Controller
                         });
                 });
             })
+            ->orderByRaw("CASE WHEN InfoTypeValue = '1' THEN CONCAT(COALESCE(IndivisualName, ''), ' ', COALESCE(IndivisualMName, ''), ' ', COALESCE(IndivisualLName, '')) ELSE COALESCE(CompanyName, '') END ASC")
+            ->orderBy('tbl_UserProfile.ID')
             ->paginate(20)
             ->withQueryString();
 

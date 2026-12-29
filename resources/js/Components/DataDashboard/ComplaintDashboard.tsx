@@ -48,11 +48,13 @@ interface ComplaintDashboardData {
 interface Props {
   complaintsCount: number
   complaintDashboard: ComplaintDashboardData
+  isInternalUser: boolean
 }
 
 export default function ComplaintDashboard({
   complaintsCount,
   complaintDashboard,
+  isInternalUser,
 }: Readonly<Props>) {
 
   const [selectedYear, setSelectedYear] = useState(
@@ -225,7 +227,7 @@ export default function ComplaintDashboard({
           </div>
         </div>
 
-        <div className='rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
+        {isInternalUser && <div className='rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
           <h2
             className='mb-6 text-[#085484] font-semibold text-lg md:text-[22px]'
             style={{ fontFamily: "'Urbanist', sans-serif" }}
@@ -249,11 +251,11 @@ export default function ComplaintDashboard({
               </div>
             ))}
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* SOURCE */}
-      <div className='mt-6 rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
+      {isInternalUser && <div className='mt-6 rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
         <h2
           className='mb-6 text-[#085484] font-semibold text-lg md:text-[22px]'
           style={{ fontFamily: "'Urbanist', sans-serif" }}
@@ -275,10 +277,10 @@ export default function ComplaintDashboard({
             </div>
           ))}
         </div>
-      </div>
+      </div>}
 
       {/* RECENT COMPLAINTS */}
-      <div className='mt-6 rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
+      {isInternalUser && <div className='mt-6 rounded-[20px] bg-white p-6 border border-[#E5E7EB]'>
         <div className='mb-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between'>
           <h2
             className='text-[#085484] font-semibold text-lg md:text-[22px]'
@@ -342,7 +344,7 @@ export default function ComplaintDashboard({
             </tbody>
           </table>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

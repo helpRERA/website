@@ -47,7 +47,7 @@ const DesktopDropdown = ({ nav, lang = 'en' }: Properties) => {
         <div className='h-[3px] w-6 bg-[#0f2c59] rounded-full'></div>
       </Link>
       {navSections
-        .filter((navSection) => !['ABOUT K-RERA', 'CONTACT US'].includes(navSection.value))
+        .filter((navSection) => navSection.value !== 'CONTACT US')
         .map((navSection) => {
           const navRecord = nav.find((record) => record.section === navSection.value)
 

@@ -221,7 +221,7 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
     3: ['landOwnerEntries', 'landJDA', 'projectType', 'projectTypeOther', 'projectBuildingType', 'projectBuildingTypeOther', 'projectComprising', 'projectName', 'projectOtherComponents', 'plotOtherComponents', 'basementLocation'],
     4: ['propertyCategory', 'commencementAuthority', 'commencementNo', 'commencementDate', 'layoutAuthority', 'reraRegNo', 'reraRegDate', 'maintenanceClauses', 'facilitiesOutsideProject', 'competentAuthorityForDeclaration', 'relevantStateAct', 'hasEncumbrances', 'encumbranceDetails'],
     5: ['applicationNo', 'applicationDate', 'apartmentType', 'unitNo', 'unitFloor', 'unitTower', 'unitCarpetArea', 'plotNo', 'plotArea', 'garageDetails', 'ratePerSqFt', 'totalPrice', 'totalPriceWords', 'bookingAmount', 'bookingAmountWords', 'paymentFavourOf', 'paymentPayableAt', 'priceBreakdown', 'plotPricing'],
-    6: ['earlyPaymentRebate', 'delayInterestRate', 'possessionTargetMonth', 'gracePeriodDays', 'defaultConsecutiveDemands', 'defaultConsecutiveMonths', 'prescribedByLaws', 'additionalTerms', 'additionalDisclosures', 'paymentPlan', 'placeOfExecution', 'placeOfDeemedExecution'],
+    6: ['earlyPaymentRebate', 'delayInterestRate', 'possessionTargetMonth', 'gracePeriodDays', 'defaultConsecutiveDemands', 'defaultConsecutiveMonths', 'prescribedByLaws', 'additionalTerms', 'additionalDisclosures', 'paymentPlan', 'placeOfExecution', 'placeOfDeemedExecution', 'hasLitigations', 'litigationDetails'],
     7: ['witnesses', 'apartmentOwnershipAct'],
     8: ['scheduleA', 'scheduleB', 'scheduleC', 'scheduleD'],
   };
@@ -1983,6 +1983,30 @@ export default function FormPanel({ activeStep, setActiveStep, data, updateField
                   onFocus={() => setActiveField('encumbranceDetails')}
                   onChange={(e) => updateField('encumbranceDetails', e.target.value)}
                   placeholder="Please provide details of such encumbrances including any rights, title, interest and name of party in or over such land"
+                />
+              </div>
+            )}
+
+            <h3 className="section-title" style={{ marginTop: '1rem' }}>Litigations (Term 8)</h3>
+            <div className="form-group">
+              <label htmlFor="hasLitigations">Any Litigations</label>
+              <select id="hasLitigations" data-form-field="hasLitigations"
+                value={data.hasLitigations}
+                onFocus={() => setActiveField('hasLitigations')}
+                onChange={(e) => updateField('hasLitigations', e.target.value as 'yes' | 'no')}
+              >
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            {data.hasLitigations === 'yes' && (
+              <div className="form-group">
+                <label htmlFor="litigationDetails">Please provide details of such litigations</label>
+                <textarea id="litigationDetails" data-form-field="litigationDetails" rows={3}
+                  value={data.litigationDetails}
+                  onFocus={() => setActiveField('litigationDetails')}
+                  onChange={(e) => updateField('litigationDetails', e.target.value)}
+                  placeholder="Please provide details of such litigations"
                 />
               </div>
             )}

@@ -81,6 +81,9 @@ class AgreementForSaleController extends Controller
             ->where('user_id', $userId)
             ->first();
 
+        if ($agreement) {
+            $agreement->setAttribute('litigation', DB::table('agreement_litigations')->where('agreement_id', $agreement->id)->first());
+        }
 
 
         return Inertia::render('DocumentTemplate/AgreementForSale', [
@@ -170,6 +173,8 @@ class AgreementForSaleController extends Controller
         $request->validate([
             'defaultConsecutiveDemands' => 'nullable|integer|min:0',
             'defaultConsecutiveMonths' => 'nullable|integer|min:0',
+            'hasLitigations' => 'nullable|in:yes,no',
+            'litigationDetails' => 'nullable|string',
         ], [], [
             'defaultConsecutiveDemands' => 'number of consecutive payment defaults',
             'defaultConsecutiveMonths' => 'number of consecutive months of continuing default',
@@ -414,6 +419,7 @@ class AgreementForSaleController extends Controller
                 }
             }
 
+            $this->saveLitigation($request, $agreement->id);
             DB::commit();
 
             return response()->json([
@@ -646,6 +652,7 @@ class AgreementForSaleController extends Controller
                 ]);
             }
 
+            $this->saveLitigation($request, $agreement->id);
             DB::commit();
 
             return response()->json([
@@ -663,6 +670,17 @@ class AgreementForSaleController extends Controller
                 'message' => 'Unable to update the agreement. Please try again or contact support.',
             ], 500);
         }
+    }
+
+    private function saveLitigation(Request $request, int $agreementId): void
+    {
+        DB::table('agreement_litigations')->updateOrInsert(
+            ['agreement_id' => $agreementId],
+            [
+                'has_litigations' => $request->input('hasLitigations'),
+                'litigation_details' => $request->input('hasLitigations') === 'yes' ? $request->input('litigationDetails') : null,
+            ]
+        );
     }
 
     public function uploadSchedule(Request $request)

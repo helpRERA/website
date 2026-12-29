@@ -89,7 +89,7 @@ Route::get('/pages', [DisplayPagesController::class, 'index']);
 
 //agent-search
 Route::get('/agents', [AgentListController::class, 'index']);
-//Route::get('/export-agents', [AgentListController::class, 'export']);
+Route::get('/export-agents', [AgentListController::class, 'export']);
 Route::get('/agent-certification/{id}', [AgentListController::class, 'downloadCertificate']);
 Route::get('/agent-print-preview/{id}', [AgentListController::class, 'printPageRedirect']);
 

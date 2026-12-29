@@ -10,6 +10,7 @@ use App\Models\KRERA\District;
 use App\Models\KRERA\ProjectMaster;
 use App\Services\PageBuilder\FetchDataDependencyService;
 use App\Services\Complaints\ComplaintsListService;
+use App\Services\ProjectDocument\ConsideredDocuments;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -21,6 +22,7 @@ class DataDashboardController extends Controller
         FetchDataDependencyService $dataDependencyService,
         ComplaintsListService $complaintsListService
     ): Response {
+        $isInternalUser = $request->user() !== null;
 
         $years = [];
         CertificateInfo::query()
@@ -48,6 +50,11 @@ class DataDashboardController extends Controller
                 'projectType' => function ($query) {
                     $query->select('Id', 'TypeName');
                 },
+                'documents' => function ($query) {
+                    $query->select('ID', 'ProjectID')
+                        ->where('DocID', ConsideredDocuments::FORM_SIX)
+                        ->whereNotNull('FileName');
+                },
             ])
             ->leftJoin('tbl_certificateP', 'tbl_Project.ID', '=', 'tbl_certificateP.ProjectID')
             ->selectRaw(
@@ -60,12 +67,15 @@ class DataDashboardController extends Controller
                 TotalFloorAreaOfProjectProposedForRegistration,
                 TotalFloorAreaUnderResidentialUse,
                 TotalFloorAreaUnderOtherUse,
-                NumberOfResidentialUnits,
-                NumberOfCommercialUnits,
                 Area,
-                ProjectType, Right(tbl_certificateP.CertificateNo, 4) as ProjectYear ',
+                ProjectType, Right(tbl_certificateP.CertificateNo, 4) as ProjectYear'
+                . ($isInternalUser ? ', NumberOfResidentialUnits, NumberOfCommercialUnits' : ''),
             )
-            ->get();
+            ->get()
+            ->each(function ($project) {
+                $project->setAttribute('completion_document_count', $project->documents->count());
+                $project->unsetRelation('documents');
+            });
 
         $districts = District::whereHas('state', function ($query) {
             $query->where('statename', 'KERALA');
@@ -97,6 +107,7 @@ class DataDashboardController extends Controller
 
         return Inertia::render('DataDashboard/DataDashboardPage', [
             'registeredProjects' => $registeredProjects,
+            'isInternalUser' => $isInternalUser,
             'districts' => $districts,
             'today' => now()->toDateString(),
             'promotersCount' => $dataDependencyService->promotersCount(),

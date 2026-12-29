@@ -8,14 +8,12 @@ import navBuilder from './nav-builder'
 import NavEditorForm from './NavEditorForm'
 
 export const navSections = [
-  { value: 'ABOUT K-RERA', url: '/who-is-who' },
-  { value: 'PUBLIC CORNER', url: '/explore-projects' },
-  { value: 'LEGAL CORNER', url: '/complaint-list' },
-  { value: 'PROMOTER CORNER', url: '/promoters' },
-  { value: 'AGENT CORNER', url: '/agents' },
-  { value: 'APPELLATE TRIBUNAL', url: '/appellate-tribunal' },
-  { value: 'CONTACT US', url: '/contact' },
-  { value: 'STATISTICS', url: '/data-dashboard' },
+  { value: 'ABOUT K-RERA', label: 'About Us', url: '/who-is-who' },
+  { value: 'PROMOTER CORNER', label: 'Projects', url: '/promoters' },
+  { value: 'AGENT CORNER', label: 'Agents', url: '/agents' },
+  { value: 'LEGAL CORNER', label: 'Complaints', url: '/complaint-list' },
+  { value: 'RESOURCES', label: 'Resources', url: '/gallery' },
+  { value: 'STATISTICS', label: 'Statistics', url: '/data-dashboard' },
 ]
 
 const NavEditor = () => {
@@ -62,7 +60,7 @@ const NavEditor = () => {
             data={selectedNavSection}
             setData={setSelectedNavSection}
             dataKey='value'
-            displayKey='value'
+            displayKey='label'
           />
         </div>
         <div className='self-end'>

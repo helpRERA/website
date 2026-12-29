@@ -254,6 +254,8 @@ export interface AgreementData {
 
   hasEncumbrances: 'yes' | 'no';
   encumbranceDetails: string;
+  hasLitigations: 'yes' | 'no';
+  litigationDetails: string;
 
   // Payment Plan (Schedule C)
   paymentPlan: PaymentPlanItem[];
@@ -283,6 +285,8 @@ export interface AgreementData {
 // ─── Initial Data ─────────────────────────────────────────────────────────────
 
 const initialData: AgreementData = {
+  hasLitigations: 'no',
+  litigationDetails: '',
   dateDay: '',
   dateMonth: '',
   dateYear: '',

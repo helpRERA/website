@@ -66,6 +66,8 @@ export function mapAgreementFromServer(agreement: any): Partial<AgreementData> {
     paymentPayableAt: agreement.payment_payable_at ?? '',
     hasEncumbrances: agreement.has_encumbrances ?? '',
     encumbranceDetails: agreement.encumbrance_details ?? '',
+    hasLitigations: agreement.litigation?.has_litigations ?? 'no',
+    litigationDetails: agreement.litigation?.litigation_details ?? '',
     scheduleA: agreement.schedule_a ?? '',
     scheduleB: agreement.schedule_b ?? '',
     scheduleC: agreement.schedule_c ?? '',

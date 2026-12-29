@@ -552,8 +552,10 @@ export default function DocumentPages({ data }: DocumentPagesProps) {
             )}
           </div>
 
-          <div className="indent-1">
-            (iv) There are no litigations pending before any Court of law with respect to the said Land, Project or the (<SpanVal val={data.propertyCategory} fallback="Apartment/Plot" fieldKey="propertyCategory" />);
+          <div className="indent-1" data-field="hasLitigations">
+            (iv) There are {data.hasLitigations === 'yes' ? '' : 'no '}litigations pending before any Court of law with respect to the said Land, Project or the (<SpanVal val={data.propertyCategory} fallback="Apartment/Plot" fieldKey="propertyCategory" />){data.hasLitigations === 'yes' ? (
+              <>; as follows: <span data-field="litigationDetails" style={{ whiteSpace: 'pre-wrap' }}><SpanVal val={data.litigationDetails} fallback="Please provide details of such litigations" fieldKey="litigationDetails" /></span></>
+            ) : ';'}
           </div>
           <div className="indent-1">
             (v) All approvals, licenses and permits issued by the competent authorities with respect to the Project, said Land and (<SpanVal val={data.propertyCategory} fallback="Apartment/Plot" fieldKey="propertyCategory" />) are valid and subsisting and have been obtained by following due process of law. Further, the Promoter has been and shall, at all times, remain to be in compliance with all applicable laws in relation to the Project, said Land, Building and (<SpanVal val={data.propertyCategory} fallback="Apartment/Plot" fieldKey="propertyCategory" />) and common areas;
